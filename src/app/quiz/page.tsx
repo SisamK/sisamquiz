@@ -203,18 +203,18 @@ export default function QuizPage() {
   }
     return (
 
-    <main
+   <main
 
-      className="
-      h-screen
-      w-full
-      p-3
-      flex
-      flex-col
-      overflow-hidden
-      transition-all
-      duration-700
-      "
+  className="
+  h-screen
+  w-full
+  p-3
+  flex
+  flex-col
+  overflow-y-auto
+  transition-all
+  duration-700
+  "
 
       style={{
 
