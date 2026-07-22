@@ -215,14 +215,18 @@ export default function QuizPage() {
 
   return (
 
-    <main
-
-      className="
-      min-h-screen
-      p-8
-      transition-all
-      duration-700
-      "
+<main
+  className="
+  h-screen
+  w-full
+  p-4
+  overflow-hidden
+  flex
+  flex-col
+  transition-all
+  duration-700
+  "
+>
 
       style={{
 
@@ -315,7 +319,7 @@ export default function QuizPage() {
 
         key={currentIndex}
 
-        seconds={10}
+        seconds={20}
 
         paused={selectedAnswer !== null}
 
@@ -327,7 +331,7 @@ export default function QuizPage() {
 
 
 
-      <div className="text-center">
+      <div className="text-center flex-shrink-0">
 
 
         <h2 className="text-2xl font-bold text-black">
