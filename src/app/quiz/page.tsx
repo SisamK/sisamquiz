@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+
 import { getQuestions } from "@/src/lib/questions";
+
 import { useQuizStore } from "@/store/quizStore";
 import { useGameStore } from "@/store/gameStore";
 
@@ -35,6 +37,7 @@ function getSoftColor(color?: string) {
 }
 
 
+
 export default function QuizPage() {
 
 
@@ -54,18 +57,22 @@ export default function QuizPage() {
 
 
 
+
   const {
     houseOrder,
     currentHouseIndex,
     phase,
     addScore,
     nextHouse,
+
   } = useGameStore();
+
 
 
 
   const currentHouse =
     houseOrder[currentHouseIndex];
+
 
 
 
@@ -91,7 +98,7 @@ export default function QuizPage() {
 
     return (
 
-      <main className="min-h-screen p-10">
+      <main className="h-screen p-6">
 
         <QuickScoreboard />
 
@@ -104,11 +111,11 @@ export default function QuizPage() {
 
 
 
-  if (currentIndex >= questions.length) {
+  if(currentIndex >= questions.length){
 
     return (
 
-      <main className="min-h-screen p-10">
+      <main className="h-screen p-6">
 
         <FinalLeaderBoard />
 
@@ -127,7 +134,6 @@ export default function QuizPage() {
 
 
 
-
   function handleAnswer(index:number){
 
 
@@ -140,19 +146,13 @@ export default function QuizPage() {
       currentHouse
     ){
 
-
       addScore(
-
         currentHouse.id,
-
         question.points
-
       );
 
 
-
       setShowReward(true);
-
 
 
       setTimeout(()=>{
@@ -161,13 +161,9 @@ export default function QuizPage() {
 
       },1500);
 
-
     }
 
-
   }
-
-
 
 
 
@@ -182,21 +178,17 @@ export default function QuizPage() {
 
 
 
-
-
-
   function handleTimeUp(){
 
-    if(selectedAnswer !== null) return;
+
+    if(selectedAnswer !== null)
+      return;
 
 
-    // mark as unanswered
 
     answerQuestion(-1);
 
 
-
-    // automatically continue
 
     setTimeout(()=>{
 
@@ -204,35 +196,37 @@ export default function QuizPage() {
 
       nextHouse();
 
+
     },1500);
 
+
   }
+    return (
 
+    <main
 
+      className="
+      h-screen
+      w-full
+      p-3
+      flex
+      flex-col
+      overflow-hidden
+      transition-all
+      duration-700
+      "
 
+      style={{
 
+        backgroundColor:
 
+          getSoftColor(
+            currentHouse?.color
+          )
 
-  return (
+      }}
 
-<main
-  className="
-  h-screen
-  w-full
-  p-4
-  overflow-hidden
-  flex
-  flex-col
-  transition-all
-  duration-700
-  "
-  style={{
-    backgroundColor:
-      getSoftColor(
-        currentHouse?.color
-      )
-  }}
->
+    >
 
 
 
@@ -255,6 +249,7 @@ export default function QuizPage() {
 
 
 
+
       {
         currentHouse && (
 
@@ -262,10 +257,11 @@ export default function QuizPage() {
 
             className="
             mx-auto
-            mb-8
-            max-w-xl
+            mb-3
+            w-full
+            max-w-lg
             rounded-3xl
-            p-6
+            p-3
             text-center
             text-white
             shadow-xl
@@ -276,29 +272,51 @@ export default function QuizPage() {
               backgroundColor:
                 currentHouse.color,
 
+
               boxShadow:
-                `0 0 25px ${currentHouse.color}`
+                `0 0 20px ${currentHouse.color}`
 
             }}
 
           >
 
-            <h1 className="text-4xl font-extrabold">
+
+            <h1
+              className="
+              text-2xl
+              font-extrabold
+              "
+            >
 
               🏠 {currentHouse.name}
 
             </h1>
 
 
-            <p className="mt-3 text-xl">
+
+            <p
+              className="
+              mt-1
+              text-base
+              font-bold
+              "
+            >
 
               {
                 phase === "clockwise"
-                  ? "🔄 Clockwise Turn"
-                  : "🔁 Anti-clockwise Turn"
+
+                ?
+
+                "🔄 Clockwise Turn"
+
+                :
+
+                "🔁 Anti-clockwise Turn"
+
               }
 
             </p>
+
 
 
           </div>
@@ -310,26 +328,59 @@ export default function QuizPage() {
 
 
 
-      <CountdownTimer
-
-        key={currentIndex}
-
-        seconds={20}
-
-        paused={selectedAnswer !== null}
-
-        onTimeUp={handleTimeUp}
-
-      />
 
 
+      <div
+        className="
+        flex
+        justify-center
+        mb-2
+        "
+      >
+
+        <CountdownTimer
+
+          key={currentIndex}
+
+          seconds={20}
+
+          paused={
+            selectedAnswer !== null
+          }
+
+          onTimeUp={
+            handleTimeUp
+          }
+
+        />
+
+      </div>
 
 
 
-      <div className="text-center flex-shrink-0">
 
 
-        <h2 className="text-2xl font-bold text-black">
+
+      <div
+
+        className="
+        text-center
+        flex-shrink-0
+        "
+
+      >
+
+
+
+        <h2
+
+          className="
+          text-xl
+          font-bold
+          text-black
+          "
+
+        >
 
           Question {currentIndex + 1}
 
@@ -337,7 +388,16 @@ export default function QuizPage() {
 
 
 
-        <div className="my-8 text-7xl">
+
+
+        <div
+
+          className="
+          my-2
+          text-5xl
+          "
+
+        >
 
           {question.display.emoji}
 
@@ -345,11 +405,22 @@ export default function QuizPage() {
 
 
 
-        <h1 className="text-3xl font-extrabold text-black">
+
+
+        <h1
+
+          className="
+          text-xl
+          font-extrabold
+          text-black
+          "
+
+        >
 
           {question.question}
 
         </h1>
+
 
 
       </div>
@@ -357,10 +428,12 @@ export default function QuizPage() {
 
         className="
         mx-auto
-        mt-10
+        mt-4
+        w-full
+        max-w-4xl
         grid
-        max-w-xl
-        gap-5
+        grid-cols-2
+        gap-3
         "
 
       >
@@ -376,17 +449,22 @@ export default function QuizPage() {
 
                 key={index}
 
-                onClick={()=>handleAnswer(index)}
+
+                onClick={() =>
+                  handleAnswer(index)
+                }
+
 
                 disabled={
                   selectedAnswer !== null
                 }
 
 
+
                 className="
                 rounded-2xl
-                p-5
-                text-xl
+                p-3
+                text-lg
                 font-extrabold
                 text-black
                 shadow-lg
@@ -395,39 +473,54 @@ export default function QuizPage() {
                 "
 
 
+
                 style={{
 
 
                   backgroundColor:
 
+
                     selectedAnswer !== null
+
 
                     ?
 
+
                       index === question.answer
 
+
                       ?
+
 
                       "#86efac"
 
 
+
                       :
+
 
 
                       selectedAnswer !== -1 &&
                       index === selectedAnswer
 
+
                       ?
+
 
                       "#fca5a5"
 
 
+
                       :
+
+
 
                       "#ffffff"
 
 
+
                     :
+
 
 
                     getSoftColor(
@@ -437,20 +530,28 @@ export default function QuizPage() {
 
 
 
+
                   boxShadow:
+
 
                     currentHouse?.color
 
+
                     ?
 
-                    `0 0 18px ${currentHouse.color}`
+
+                    `0 0 15px ${currentHouse.color}`
+
 
                     :
+
 
                     "0 0 10px #ccc"
 
 
+
                 }}
+
 
 
               >
@@ -460,15 +561,19 @@ export default function QuizPage() {
 
 
 
+
+
                 {
+
 
                   selectedAnswer !== null &&
 
                   index === question.answer &&
 
+
                   (
 
-                    <span className="ml-3">
+                    <span className="ml-2">
 
                       ✅
 
@@ -476,13 +581,16 @@ export default function QuizPage() {
 
                   )
 
+
                 }
+
 
 
               </button>
 
 
             )
+
 
           )
 
@@ -497,16 +605,18 @@ export default function QuizPage() {
 
 
 
+
       {
+
         selectedAnswer !== null && (
 
 
           <div
 
             className="
-            mt-8
+            mt-3
             text-center
-            text-3xl
+            text-2xl
             font-extrabold
             text-black
             "
@@ -515,26 +625,38 @@ export default function QuizPage() {
 
             {
 
+
               selectedAnswer === -1
 
+
               ?
+
 
               "⏰ Time's Up!"
 
 
+
               :
+
 
 
               selectedAnswer === question.answer
 
+
               ?
+
 
               "🎉 Correct!"
 
 
+
               :
 
+
+
               "😊 Keep Learning!"
+
+
 
             }
 
@@ -545,19 +667,21 @@ export default function QuizPage() {
         )
 
       }
+            {
 
-
-
-
-
-
-
-      {
 
         selectedAnswer !== null && (
 
 
-          <div className="mt-10 text-center">
+          <div
+
+            className="
+            mt-3
+            flex
+            justify-center
+            "
+
+          >
 
 
             <button
@@ -570,20 +694,21 @@ export default function QuizPage() {
               className="
               rounded-full
               bg-green-600
-              px-10
-              py-4
-              text-xl
+              px-8
+              py-3
+              text-lg
               font-bold
               text-white
               shadow-xl
-              hover:scale-105
               transition
+              hover:scale-105
               "
-
 
             >
 
+
               Next Question →
+
 
             </button>
 
@@ -593,8 +718,8 @@ export default function QuizPage() {
 
         )
 
-      }
 
+      }
 
 
 
