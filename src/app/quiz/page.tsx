@@ -424,19 +424,19 @@ export default function QuizPage() {
 
 
       </div>
-            <div
+          <div
 
-        className="
-        mx-auto
-        mt-4
-        w-full
-        max-w-4xl
-        grid
-        grid-cols-2
-        gap-3
-        "
-
-      >
+className="
+mx-auto
+mt-3
+w-full
+max-w-4xl
+grid
+grid-cols-2
+gap-2
+pb-5
+"
+>
 
 
         {
@@ -691,18 +691,19 @@ export default function QuizPage() {
 
 
 
-              className="
-              rounded-full
-              bg-green-600
-              px-8
-              py-3
-              text-lg
-              font-bold
-              text-white
-              shadow-xl
-              transition
-              hover:scale-105
-              "
+className="
+rounded-full
+bg-green-600
+px-8
+py-3
+text-lg
+font-bold
+text-white
+shadow-xl
+transition
+hover:scale-105
+flex-shrink-0
+"
 
             >
 
