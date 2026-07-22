@@ -226,19 +226,14 @@ export default function QuizPage() {
   transition-all
   duration-700
   "
+  style={{
+    backgroundColor:
+      getSoftColor(
+        currentHouse?.color
+      )
+  }}
 >
 
-      style={{
-
-        backgroundColor:
-
-          getSoftColor(
-            currentHouse?.color
-          )
-
-      }}
-
-    >
 
 
 
